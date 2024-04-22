@@ -15,19 +15,21 @@ The mainstream QEMU source code can be found ([here](https://github.com/qemu/qem
 
 QEMU currently can emulate the following CXL 2.0 compliant CXL system components ([Qemu CXL doc](https://www.qemu.org/docs/master/system/devices/cxl.html)):
 
-CXL Host Bridge (CXL HB): equivalent to PCIe host bridge.
-CXL Root Ports (CXL RP): serves the same purpose as a PCIe Root Port. There are a number of CXL specific Designated Vendor Specific Extended Capabilities (DVSEC) in PCIe Configuration Space and associated component register access via PCI bars.
-CXL Switch: has a similar architecture to those in PCIe, with a single upstream port, internal PCI bus and multiple downstream ports.
-CXL Type 3 memory devices as memory expansion: the device can act as a system RAM or Dax device. Currently, volatile and non-volatile memory emulation has been merged to mainstream. CXL 3.0 introduces a new CXL memory device that implements dynamic capacity-DCD (dynamic capacity device). The support of DCD emulation in QEMU has been posted to the mailing list and will be merged soon.
-CXL Fixed Memory Windows (CFMW): A CFMW consists of a particular range of Host Physical Address space which is routed to particular CXL Host Bridges. At time of generic software initialization it will have a particularly interleaving configuration and associated Quality of Service Throttling Group (QTG). This information is available to system software, when making decisions about how to configure interleave across available CXL memory devices. It is provide as CFMW Structures (CFMWS) in the CXL Early Discovery Table, an ACPI table.
-Setup CXL Testing/Development environment with QEMU Emulation
+* CXL Host Bridge (CXL HB): equivalent to PCIe host bridge.
+* CXL Root Ports (CXL RP): serves the same purpose as a PCIe Root Port. There are a number of CXL specific Designated Vendor Specific Extended Capabilities (DVSEC) in PCIe Configuration Space and associated component register access via PCI bars.
+* CXL Switch: has a similar architecture to those in PCIe, with a single upstream port, internal PCI bus and multiple downstream ports.
+* CXL Type 3 memory devices as memory expansion: the device can act as a system RAM or Dax device. Currently, volatile and non-volatile memory emulation has been merged to mainstream. CXL 3.0 introduces a new CXL memory device that implements dynamic capacity-DCD (dynamic capacity device). The support of DCD emulation in QEMU has been posted to the mailing list and will be merged soon.
+* CXL Fixed Memory Windows (CFMW): A CFMW consists of a particular range of Host Physical Address space which is routed to particular CXL Host Bridges. At time of generic software initialization it will have a particularly interleaving configuration and associated Quality of Service Throttling Group (QTG). This information is available to system software, when making decisions about how to configure interleave across available CXL memory devices. It is provide as CFMW Structures (CFMWS) in the CXL Early Discovery Table, an ACPI table.
+
+## Setup CXL Testing/Development environment with QEMU Emulation
 
 To test a CXL device with QEMU emulation, we need to have the following prerequisites:
 
-A QEMU emulator either compiled from source code or preinstalled with CXL emulation support;
-A Kernel image with CXL support (compiled in or as modules);
-A file system that serves as the root fs for booting the guest VM.
-Install prerequisite packages
+* A QEMU emulator either compiled from source code or preinstalled with CXL emulation support;
+* A Kernel image with CXL support (compiled in or as modules);
+* A file system that serves as the root fs for booting the guest VM.
+
+### Install prerequisite packages
 
 Building QEMU and the Linux kernel rely on some preinstalled packages. Here we use the Debian distribution ("bookworm") as an example.
 
@@ -36,13 +38,14 @@ sudo apt-get install libglib2.0-dev libgcrypt20-dev zlib1g-dev \
     make ninja-build libncurses-dev libelf-dev libssl-dev debootstrap \
     libcap-ng-dev libattr1-dev libslirp-dev libslirp0
 
-Build QEMU from source code
+### Build QEMU from source code
 
 It is recommended to build the QEMU from source code for two reason:
 
-The pre-compiled binary can be old and lack the latest features that are supported by QEMU
-Building QEMU from source code allows us to customize QEMU based on our needs, including development debugging, applying specific patches to test some un-merged features, or modifying QEMU to test some ideas or fixes, etc.
-Steps to build QEMU emulator:
+1. The pre-compiled binary can be old and lack the latest features that are supported by QEMU;
+1. Building QEMU from source code allows us to customize QEMU based on our needs, including development debugging, applying specific patches to test some un-merged features, or modifying QEMU to test some ideas or fixes, etc.
+
+### Steps to build QEMU emulator:
 
 We can download QEMU source code from different sources, for example:
 
