@@ -156,9 +156,9 @@ The command above will perform the following operations:
 
 To use the DCD device, we can convert it to system ram as below. Note: following two steps are run in VM.
 
-**create dax device**: daxctl create-device region0
+1. **create dax device**: daxctl create-device region0
 
-**convert the dax device to system ram**:  daxctl reconfigure-device dax0.1
+1. **convert the dax device to system ram**:  daxctl reconfigure-device dax0.1
 
 Now, we can use numa_alloc to allocate memory from CXL DCD node.
 
