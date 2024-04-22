@@ -65,4 +65,72 @@ Once we have the configuration file configured, we are ready to go. We can now s
 * A QEMU image to act as a rootfs for QEMU VM.
 * A customized kernel image we want to run in the VM;
 * QEMU emulator.
+
 Next, we will show how to have them ready with cxl-test tool. Note, all cxl-tool command is performed on the host.
+
+### Create QEMU image
+<pre>
+cxl-tool --create-image --image $QEMU_IMG
+</pre>
+This command will create a raw qemu image and saved as $QEMU_IMG. A qcow2 format image will also be created under the same directory as the raw image.
+
+### Setup Kernel
+<pre>
+cxl-tool --setup-kernel
+</pre>
+
+The above command will do the following:
+
+1. git clone branch  "kernel_branch" from "kernel_url";
+1. configure kernel and generate the .config file; For configuring the kernel, an example kernel configure file (.[config](https://github.com/moking/cxl-test-tool/blob/main/kconfig.example)) has been provided under the tool directory and can be copied to KERNEL_ROOT when prompted. Or it can pop up the "make menuconfig" window for configuration. 
+1. build kernel and install kernel modules under /lib/modules.
+
+Once the kernel is setup, if some changes have been mode to the kernel code, or some patches have been applied, you can always compile the kernel and install the update-to-date modules with following command:
+<pre>
+cxl-tool -BK
+</pre>
+
+### Setup Qemu
+<pre>
+cxl-tool --setup-qemu
+</pre>
+
+The above command will try to git clone branch  "qemu_branch" from "qemu_url" , configure, and compile qemu emulator.
+
+If you make some changes to qemu source code or apply some patches to qemu source code and want to compile, just run the following command:
+<pre>
+cxl-tool -BQ
+</pre>
+Now it's time to start QEMU VM.
+
+## Start QEMU VM
+One complexity of CXL setup with QEMU is to generate the CXL topology string for QEMU command line. Fortunately, we have a tool to do it. The only thing we need to do is providing a xml file to describe the topology. An example XML file for DCD topology looks like the following:
+<pre>
+<cxl>
+    <host_bridge>
+            <!--pmem/vmem/mixed/mixed-dcd/dcd-->
+    <rp size="1024M">dcd</rp>
+    </host_bridge>
+    <!--fmw definition must after all host bridge-->
+    <!--one fmw includes all cxl HB-->
+    <fmw size="4G" ig="8K"> </fmw>
+</cxl>
+</pre>
+
+we store the file as .cxl-topology.xml by default.
+
+Command to start the VM with kvm enabled and using CXL topology defined in .cxl-topology.xml:
+
+cxl-tool --run -A kvm --create-topo.
+Now, we can login to the VM and play with it:
+
+cxl-tool --login
+for poweroff the VM, we can use
+
+cxl-tool --poweroff
+or
+
+cxl-tool --shutdown
+From the host, for the command we want to run in the VM, we can run it as 
+
+cxl-tool --cmd "$cmd"
