@@ -4,14 +4,14 @@ CXL hardware design follows the open specification from CXL consortium ([link](h
 
 QEMU is a generic and open-source machine emulator and virtualizer. It can simulate systems with different hardware configurations, including CPUs with different ISA, memory configurations, and peripheral devices. It is noted that QEMU is defined for simulating system functionalities not for timing models, so it is not suitable for performance related simulation and evaluation.
 
-CXL emulation in QEMU
+## CXL emulation in QEMU
 
 The mainstream QEMU source code can be found ([here](https://github.com/qemu/qemu/releases/tag/v9.0.0-rc2)). CXL related code is located in the following locations in the QEMU source tree:
 
-hw/cxl/
-include/hw/cxl/
-hw/mem/cxl_type3.c
-qapi/cxl.json
+* hw/cxl/
+* include/hw/cxl/
+* hw/mem/cxl_type3.c
+* qapi/cxl.json
 
 QEMU currently can emulate the following CXL 2.0 compliant CXL system components ([Qemu CXL doc](https://www.qemu.org/docs/master/system/devices/cxl.html)):
 
