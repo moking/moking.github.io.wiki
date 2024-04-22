@@ -105,7 +105,7 @@ Now it's time to start QEMU VM.
 
 ## Start QEMU VM
 One complexity of CXL setup with QEMU is to generate the CXL topology string for QEMU command line. Fortunately, we have a tool to do it. The only thing we need to do is providing a xml file to describe the topology. An example XML file for DCD topology looks like the following:
-<pre>
+```xml
 <cxl>
     <host_bridge>
             <!--pmem/vmem/mixed/mixed-dcd/dcd-->
@@ -115,22 +115,52 @@ One complexity of CXL setup with QEMU is to generate the CXL topology string for
     <!--one fmw includes all cxl HB-->
     <fmw size="4G" ig="8K"> </fmw>
 </cxl>
-</pre>
+```
 
 we store the file as .cxl-topology.xml by default.
 
 Command to start the VM with kvm enabled and using CXL topology defined in .cxl-topology.xml:
 
-cxl-tool --run -A kvm --create-topo.
+* cxl-tool --run -A kvm --create-topo.
+
 Now, we can login to the VM and play with it:
 
-cxl-tool --login
+* cxl-tool --login
+
 for poweroff the VM, we can use
 
-cxl-tool --poweroff
+* cxl-tool --poweroff
 or
+* cxl-tool --shutdown
 
-cxl-tool --shutdown
 From the host, for the command we want to run in the VM, we can run it as 
+* cxl-tool --cmd "$cmd"
 
-cxl-tool --cmd "$cmd"
+### Install NDCTL tool in QEMU VM
+
+ndctl provides tools to manage and show CXL memory devices.  To install it on the VM:
+
+* cxl-tool --install-ndctl
+
+### Exercise with DCD device
+
+* bash test-workflows/dcd-test.sh
+
+The command above will perform the following operations:
+
+1. Loading CXL modules (or cxl-tool --load-drv)
+1. create DC regions for the device ( or cxl-tool --create-dcR)
+1. add/release/dispaly DC extents interactively.
+
+### Convert DCD memory to system RAM
+
+To use the DCD device, we can convert it to system ram as below. Note: following two steps are run in VM.
+
+**create dax device**: daxctl create-device region0
+
+**convert the dax device to system ram**:  daxctl reconfigure-device dax0.1
+
+Now, we can use numa_alloc to allocate memory from CXL DCD node.
+
+## References:
+* https://github.com/moking/cxl-test-tool/tree/main
