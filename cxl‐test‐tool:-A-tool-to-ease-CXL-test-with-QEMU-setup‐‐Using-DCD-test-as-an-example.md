@@ -164,4 +164,4 @@ Now, we can use numa_alloc to allocate memory from CXL DCD node.
 
 ## References:
 * https://github.com/moking/cxl-test-tool/tree/main
-* [Basic: CXL Test with CXL emulation in QEMU](https://confluence.samsungds.net/display/GOP/Basic%3A+CXL+Test+with+CXL+emulation+in+QEMU)
+* [Basic: CXL Test with CXL emulation in QEMU](https://github.com/moking/moking.github.io/wiki/Basic:-CXL-Test-with-CXL-emulation-in-QEMU)
